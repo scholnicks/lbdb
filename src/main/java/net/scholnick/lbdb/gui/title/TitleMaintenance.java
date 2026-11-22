@@ -1,10 +1,8 @@
 package net.scholnick.lbdb.gui.title;
 
-import jiconfont.icons.font_awesome.FontAwesome;
-import jiconfont.swing.IconFontSwing;
 import net.scholnick.lbdb.BooksDB;
-import net.scholnick.lbdb.coverphoto.*;
 import net.scholnick.lbdb.coverphoto.CoverProvider.CoverInquiry;
+import net.scholnick.lbdb.coverphoto.DefaultCoverProvider;
 import net.scholnick.lbdb.domain.*;
 import net.scholnick.lbdb.gui.*;
 import net.scholnick.lbdb.service.*;
@@ -129,6 +127,7 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         getAddedDateLabel().setText("");
         numberOfPagesField.setText("");
         searchField.setText("");
+        authorsSelect.setText("");
 
         authorsTable.clear();
         editorsTable.clear();
@@ -139,9 +138,7 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
 
     /** Set the default book icon into the image label */
     private void setDefaultBookIcon() {
-        // TODO: do we need to register each time or just once?
-        IconFontSwing.register(FontAwesome.getIconFont());
-        getImageLabel().setIcon(IconFontSwing.buildIcon(FontAwesome.BOOK, 48, Color.lightGray));
+        getImageLabel().setIcon(getDefaultBookIcon());
     }
 
     private Book getBook() {
@@ -370,8 +367,7 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
     }
 
     private Icon getDefaultBookIcon() {
-        IconFontSwing.register(FontAwesome.getIconFont());
-        return IconFontSwing.buildIcon(FontAwesome.BOOK, (float) WIDTH);
+        return new ImageIcon(Objects.requireNonNull(getClass().getResource("/images/book_icon_48.png")));
     }
 
     /** Get the editors selection text field, creating it if necessary */
@@ -434,7 +430,7 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         searchPanel.setBorder(BorderFactory.createEmptyBorder());
         searchPanel.add(searchField);
 
-        JLabel searchIcon = new JLabel(IconFontSwing.buildIcon(FontAwesome.SEARCH, 18, Color.BLACK));
+        JLabel searchIcon = new JLabel(new ImageIcon(Objects.requireNonNull(getClass().getResource("/images/search_icon_16.png"))));
         searchIcon.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         searchIcon.addMouseListener(new MouseAdapter() {
             @Override public void mouseClicked(MouseEvent e) {
