@@ -6,7 +6,6 @@ import net.scholnick.lbdb.coverphoto.DefaultCoverProvider;
 import net.scholnick.lbdb.domain.*;
 import net.scholnick.lbdb.gui.*;
 import net.scholnick.lbdb.service.*;
-import net.scholnick.lbdb.service.AmazonDataProvider.AmazonData;
 import net.scholnick.lbdb.util.*;
 import org.slf4j.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +13,6 @@ import org.springframework.stereotype.Component;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.*;
 import java.util.Objects;
 
 import static java.util.stream.Collectors.toList;
@@ -27,7 +25,6 @@ import static javax.swing.BorderFactory.*;
 public final class TitleMaintenance extends AbstractUpdateMaintenance {
     private static final Logger log = LoggerFactory.getLogger(TitleMaintenance.class);
 
-    private JTextField searchField;
     private JTextField titleField;
     private JTextField seriesField;
     private JTextField publishedYearField;
@@ -52,7 +49,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
 
     private BookService       bookService;
     private AuthorService     authorService;
-    private AmazonDataProvider amazonDataProvider;
     private DefaultCoverProvider defaultCoverProvider;
 
     private static final int WIDTH = 128;
@@ -64,25 +60,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         super();
         initializeGUI();
         buildGUI();
-    }
-
-    /** Search for authors */
-    private void search() {
-        String criteria = searchField.getText();
-        if (NullSafe.isEmpty(criteria)) {
-            GUIUtilities.showMessageDialog(this, "Please enter a search criteria.","Missing search criteria");
-            return;
-        }
-
-        AmazonData data = amazonDataProvider.get(criteria);
-        data.authors().forEach(a -> authorsTable.add(a));
-        isbnField.setText(data.isbn() == null ? "" : data.isbn());
-        asinField.setText(data.asin() == null ? "" : data.asin());
-        titleField.setText(data.title() == null ? "" : data.title());
-        mediaCombo.setSelectedItem(data.isKindle() ? Media.KINDLE : Media.BOOK);
-        getBook().setPhotoUrl(data.coverURL());
-
-        searchField.setText("");
     }
 
     /** Add the given author to the given data table and clear the input field */
@@ -126,7 +103,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         publishedYearField.setText("");
         getAddedDateLabel().setText("");
         numberOfPagesField.setText("");
-        searchField.setText("");
         authorsSelect.setText("");
 
         authorsTable.clear();
@@ -266,11 +242,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
     }
 
     @Autowired
-    public void setAmazonDataProvider(AmazonDataProvider amazonDataProvider) {
-        this.amazonDataProvider = amazonDataProvider;
-    }
-
-    @Autowired
     public void setDefaultCoverProvider(DefaultCoverProvider defaultCoverProvider) {
         this.defaultCoverProvider = defaultCoverProvider;
     }
@@ -279,7 +250,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
 
     /** Initialize the GUI components */
     private void initializeGUI() {
-        searchField          = TrimmedTextField.create(35, Integer.MAX_VALUE,TEXT_FIELD_SIZE);
         titleField           = TrimmedTextField.create(45, 255,TEXT_FIELD_SIZE);
         seriesField          = TrimmedTextField.create(45, 255, TEXT_FIELD_SIZE);
         publishedYearField   = TrimmedTextField.create(10, 4, TEXT_FIELD_SIZE);
@@ -425,25 +395,8 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
 
         gbc.weightx = 1.00;
         gbc.gridwidth = 2;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.CENTER,0,0));
-        searchPanel.setBorder(BorderFactory.createEmptyBorder());
-        searchPanel.add(searchField);
 
-        JLabel searchIcon = new JLabel(new ImageIcon(Objects.requireNonNull(getClass().getResource("/images/search_icon_16.png"))));
-        searchIcon.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        searchIcon.addMouseListener(new MouseAdapter() {
-            @Override public void mouseClicked(MouseEvent e) {
-                search();
-            }
-        });
-        searchPanel.add(searchIcon);
-        p.add(searchPanel, gbc);
-
-        gbc.gridy++;
         gbc.gridwidth = 1;
-        gbc.fill = GridBagConstraints.NONE;
-        gbc.gridx = 0;
         gbc.weightx = labelWeight;
         p.add(LabelFactory.createLabel("Title"), gbc);
         gbc.weightx = inputWeight;

@@ -18,21 +18,19 @@ public class DefaultCoverProvider implements CoverProvider {
     private final GoogleClient       googleClient;
     private final OpenLibraryClient  openLibraryClient;
     private final HardcoverClient    hardcoverClient;
-    private final AmazonCoverService amazonCoverService;
 
     @Autowired
-    public DefaultCoverProvider(GoogleClient googleClient, OpenLibraryClient openLibraryClient, HardcoverClient hardcoverClient, AmazonCoverService amazonCoverService) {
+    public DefaultCoverProvider(GoogleClient googleClient, OpenLibraryClient openLibraryClient, HardcoverClient hardcoverClient) {
         this.googleClient       = googleClient;
         this.openLibraryClient  = openLibraryClient;
         this.hardcoverClient    = hardcoverClient;
-        this.amazonCoverService = amazonCoverService;
     }
 
     @Override
     public byte[] downloadCover(CoverInquiry inquiry) {
         try {
             log.info("Searching for cover image for inquiry: {}", inquiry);
-            for (CoverProvider provider : List.of(googleClient, openLibraryClient, hardcoverClient, amazonCoverService)) {
+            for (CoverProvider provider : List.of(googleClient, openLibraryClient, hardcoverClient)) {
                 log.info("Trying to download cover image for inquiry: {}", provider);
                 byte[] data = provider.downloadCover(inquiry);
                 if (!NullSafe.isEmpty(data)) {
