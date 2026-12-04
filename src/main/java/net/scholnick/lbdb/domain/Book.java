@@ -26,7 +26,6 @@ public final class Book implements Comparable<Book> {
     private String comments;
     private boolean anthology;
     private Integer numberOfPages;
-    private String asin;
     private List<Author> authors = new ArrayList<>();
     private List<Author> editors = new ArrayList<>();
     @ToString.Exclude private byte[] coverPhoto;

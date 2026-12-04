@@ -40,7 +40,6 @@ public class BookRepository {
             b.getSeries(),
             b.getPublishedYear(),
             b.getIsbn(),
-            b.getAsin(),
             Objects.requireNonNullElse(b.getNumberOfPages(),0),
             b.getComments(),
             b.getCoverPhoto()
@@ -50,8 +49,8 @@ public class BookRepository {
     }
 
     private static final String ADD = """
-        insert into Book(book_title,bot_id,med_id,book_anthology,book_series,book_published_year,book_isbn,book_asin,book_number_of_pages,book_comments,book_cover_photo)
-        values(?,?,?,?,?,?,?,?,?,?,?)
+        insert into Book(book_title,bot_id,med_id,book_anthology,book_series,book_published_year,book_isbn,book_number_of_pages,book_comments,book_cover_photo)
+        values(?,?,?,?,?,?,?,?,?,?)
     """;
 
     /** Add join records for a book's authors. */
@@ -75,7 +74,6 @@ public class BookRepository {
             b.getSeries(),
             b.getPublishedYear(),
             b.getIsbn(),
-            b.getAsin(),
             b.getNumberOfPages(),
             b.getComments(),
             b.getCoverPhoto(),
@@ -88,7 +86,7 @@ public class BookRepository {
             Book
         set
            book_title=?, bot_id=?, med_id=?, book_anthology=?, book_series=?,
-           book_published_year=?, book_isbn=?, book_asin=?, book_number_of_pages=?, book_comments=?,book_cover_photo=?,
+           book_published_year=?, book_isbn=?, book_number_of_pages=?, book_comments=?,book_cover_photo=?,
            book_modified_date=datetime(current_timestamp,'localtime')
         where
             book_id=?
@@ -171,7 +169,6 @@ public class BookRepository {
         b.setSeries(rs.getString("book_series"));
         b.setPublishedYear(rs.getString("book_published_year"));
         b.setIsbn(rs.getString("book_isbn"));
-        b.setAsin(rs.getString("book_asin"));
         b.setNumberOfPages(rs.getInt("book_number_of_pages"));
         b.setType(BookType.from(rs.getInt("bot_id")));
         b.setMedia(Media.from(rs.getInt("med_id")));

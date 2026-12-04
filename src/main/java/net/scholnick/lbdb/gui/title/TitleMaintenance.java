@@ -13,6 +13,7 @@ import org.springframework.stereotype.Component;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.*;
 import java.util.Objects;
 
 import static java.util.stream.Collectors.toList;
@@ -29,7 +30,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
     private JTextField seriesField;
     private JTextField publishedYearField;
     private JTextField isbnField;
-    private JTextField asinField;
     private JTextField numberOfPagesField;
     private JCheckBox anthologyCheckBox;
     private JComboBox<BookType> typeCombo;
@@ -99,7 +99,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         titleField.setText("");
         typeCombo.setSelectedIndex(0);
         isbnField.setText("");
-        asinField.setText("");
         publishedYearField.setText("");
         getAddedDateLabel().setText("");
         numberOfPagesField.setText("");
@@ -131,7 +130,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         b.setTitle(titleField.getText());
         b.setSeries(seriesField.getText());
         b.setComments(commentsArea.getText());
-        b.setAsin(asinField.getText());
         b.setAnthology(anthologyCheckBox.isSelected());
         b.setPublishedYear(publishedYearField.getText());
         b.setType((BookType) typeCombo.getSelectedItem());
@@ -223,7 +221,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
 
         mediaCombo.setSelectedItem(b.getMedia());
         isbnField.setText(b.getIsbn());
-        asinField.setText(b.getAsin());
         authorsTable.clear();
         b.getAuthors().forEach(authorsTable::add);
 
@@ -253,8 +250,7 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         titleField           = TrimmedTextField.create(45, 255,TEXT_FIELD_SIZE);
         seriesField          = TrimmedTextField.create(45, 255, TEXT_FIELD_SIZE);
         publishedYearField   = TrimmedTextField.create(10, 4, TEXT_FIELD_SIZE);
-        isbnField            = TrimmedTextField.create(20, 20, TEXT_FIELD_SIZE);
-        asinField            = TrimmedTextField.create(20, 20, TEXT_FIELD_SIZE);
+        isbnField            = TrimmedTextField.create(35, Integer.MAX_VALUE, TEXT_FIELD_SIZE);
         numberOfPagesField   = TrimmedTextField.create(15, 20, TEXT_FIELD_SIZE);
         anthologyCheckBox    = new JCheckBox();
 
@@ -393,11 +389,28 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         double labelWeight = .10;
         double inputWeight = .90;
 
-        gbc.weightx = 1.00;
-        gbc.gridwidth = 2;
-
-        gbc.gridwidth = 1;
         gbc.weightx = labelWeight;
+        p.add(LabelFactory.createLabel("ISBN"), gbc);
+        gbc.gridx++;
+        gbc.weightx = inputWeight;
+
+        JPanel isbnSearchPanel = new JPanel(new FlowLayout(FlowLayout.CENTER,0,0));
+        isbnSearchPanel.setBorder(BorderFactory.createEmptyBorder());
+        isbnSearchPanel.add(isbnField);
+        JLabel searchIcon = new JLabel(new ImageIcon(Objects.requireNonNull(getClass().getResource("/images/search_icon_16.png"))));
+        searchIcon.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        searchIcon.addMouseListener(new MouseAdapter() {
+            @Override public void mouseClicked(MouseEvent e) {
+               // TODO: implement ISBN search functionality
+            }
+        });
+        isbnSearchPanel.add(searchIcon);
+        p.add(isbnSearchPanel, gbc);
+
+        gbc.gridy++;
+        gbc.weightx = labelWeight;
+        gbc.gridx = 0;
+
         p.add(LabelFactory.createLabel("Title"), gbc);
         gbc.weightx = inputWeight;
         gbc.gridx++;
@@ -412,7 +425,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         p.add(LabelFactory.createLabel("Authors"), gbc);
         gbc.gridx++;
         gbc.weightx = inputWeight;
-        gbc.insets = new Insets(0, -5, 0, 0);
         JPanel authorSearchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         authorSearchPanel.setBorder(BorderFactory.createEmptyBorder());
         authorSearchPanel.add(getAuthorsSelect());
@@ -423,7 +435,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         gbc.gridx = 0;
         p.add(LabelFactory.createLabel(""), gbc);
         gbc.gridx++;
-        gbc.insets = new Insets(0,4,0,0);
         gbc.weightx = inputWeight;
 
         JScrollPane authorsScroll = new JScrollPane(authorsTable,JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
@@ -440,7 +451,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         p.add(LabelFactory.createLabel("Editors"), gbc);
         gbc.gridx++;
         gbc.weightx = inputWeight;
-        gbc.insets = new Insets(0, -5, 0, 0);
         JPanel editorSearchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         editorSearchPanel.add(getEditorsSelect());
         p.add(editorSearchPanel, gbc);
@@ -450,7 +460,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         gbc.gridx = 0;
         p.add(LabelFactory.createLabel(""), gbc);
         gbc.gridx++;
-        gbc.insets = new Insets(0,4,0,0);
         gbc.weightx = inputWeight;
 
         JScrollPane editorsScroll = new JScrollPane(editorsTable,JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
@@ -489,24 +498,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         gbc.gridy++;
         gbc.gridx = 0;
         gbc.weightx = labelWeight;
-        p.add(LabelFactory.createLabel("ASIN"), gbc);
-        gbc.gridx++;
-        gbc.insets = indentInsets;
-        gbc.weightx = inputWeight;
-        p.add(asinField, gbc);
-
-        gbc.gridy++;
-        gbc.gridx = 0;
-        gbc.weightx = labelWeight;
-        p.add(LabelFactory.createLabel("ISBN"), gbc);
-        gbc.gridx++;
-        gbc.insets = indentInsets;
-        gbc.weightx = inputWeight;
-        p.add(isbnField, gbc);
-
-        gbc.gridy++;
-        gbc.gridx = 0;
-        gbc.weightx = labelWeight;
         p.add(LabelFactory.createLabel("Year Published"), gbc);
         gbc.gridx++;
         gbc.insets = indentInsets;
@@ -527,7 +518,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         gbc.weightx = labelWeight;
         p.add(LabelFactory.createLabel("Anthology"), gbc);
         gbc.gridx++;
-        gbc.insets = new Insets(0, -5, 0, 0);
         gbc.weightx = inputWeight;
         p.add(anthologyCheckBox, gbc);
 
@@ -536,7 +526,6 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         gbc.weightx = labelWeight;
         p.add(LabelFactory.createLabel("Comments"), gbc);
         gbc.gridx++;
-        gbc.insets = new Insets(0, 5, 0, 0);
         gbc.weightx = inputWeight;
         p.add(new JScrollPane(commentsArea), gbc);
 

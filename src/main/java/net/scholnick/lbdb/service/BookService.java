@@ -23,9 +23,9 @@ public class BookService {
 
     @Autowired
     public BookService(BookRepository bookRepository, AuthorRepository authorRepository, AuthorService authorService) {
-        this.bookRepository = bookRepository;
+        this.bookRepository   = bookRepository;
         this.authorRepository = authorRepository;
-        this.authorService = authorService;
+        this.authorService    = authorService;
     }
 
     /** Get a book by its ID. */
