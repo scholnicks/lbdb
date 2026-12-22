@@ -1,6 +1,6 @@
 package net.scholnick.lbdb.coverphoto;
 
-import com.fasterxml.jackson.annotation.*;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Data;
 import net.scholnick.lbdb.util.NullSafe;
 import org.slf4j.*;
@@ -22,13 +22,13 @@ public class GoogleClient implements CoverProvider {
     private static final String BOOK_SEARCH = "https://www.googleapis.com/books/v1/volumes?q=\"%s\"&printType=books&key=%s";
     private static final String ISBN_SEARCH = "https://www.googleapis.com/books/v1/volumes?key=%s&q=isbn:%s&maxResults=1";
 
-    private final RestTemplate restTemplate;
+    private final RestClient restClient;
     private final PhotoDownloader downloader;
     private final String apiKey;
 
     @Autowired
-    public GoogleClient(RestTemplate restTemplate, PhotoDownloader downloader) {
-        this.restTemplate = restTemplate;
+    public GoogleClient(RestClient restClient, PhotoDownloader downloader) {
+        this.restClient = restClient;
         this.downloader   = downloader;
         this.apiKey       = NullSafe.getPassword("google-books-api-token");
     }
@@ -42,7 +42,7 @@ public class GoogleClient implements CoverProvider {
         try {
             String url = buildURL(inquiry);
 //            log.info("Downloading book information from {}", url);
-            BookResults results = restTemplate.getForObject(url,BookResults.class);
+            BookResults results = restClient.get().uri(url).retrieve().body(BookResults.class);
             if (results != null) {
                 String imageUrl = findImage(results,inquiry);
                 if (imageUrl != null) {

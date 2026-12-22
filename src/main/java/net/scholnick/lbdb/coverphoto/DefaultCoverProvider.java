@@ -29,9 +29,9 @@ public class DefaultCoverProvider implements CoverProvider {
     @Override
     public byte[] downloadCover(CoverInquiry inquiry) {
         try {
-            log.info("Searching for cover image for inquiry: {}", inquiry);
+            log.trace("Searching for cover image for inquiry: {}", inquiry);
             for (CoverProvider provider : List.of(googleClient, openLibraryClient, hardcoverClient)) {
-                log.info("Trying to download cover image for inquiry: {}", provider);
+                log.trace("Trying to download cover image for inquiry: {}", provider);
                 byte[] data = provider.downloadCover(inquiry);
                 if (!NullSafe.isEmpty(data)) {
                     log.info("Found cover image for inquiry: {}", inquiry);

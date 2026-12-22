@@ -187,7 +187,7 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
             if (!NullSafe.isEmpty(coverPhoto)) {
                 getBook().setCoverPhoto(coverPhoto);
                 SwingUtilities.invokeLater(() -> {
-                    Image image = new ImageIcon(coverPhoto).getImage().getScaledInstance(WIDTH, HEIGHT, Image.SCALE_SMOOTH);        // TODO: make this a utility method
+                    Image image = new ImageIcon(coverPhoto).getImage().getScaledInstance(WIDTH, HEIGHT, Image.SCALE_SMOOTH);
                     getImageLabel().setIcon(new ImageIcon(image));
                     reload();
                     bookService.save(getBook());

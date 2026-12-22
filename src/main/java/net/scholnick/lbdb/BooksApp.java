@@ -6,12 +6,11 @@ import org.slf4j.*;
 import org.springframework.beans.BeansException;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.jdbc.datasource.LazyConnectionDataSourceProxy;
-import org.springframework.web.client.*;
+import org.springframework.web.client.RestClient;
 
 import javax.sql.DataSource;
 import java.awt.*;
@@ -43,7 +42,7 @@ public class BooksApp {
     }
 
     @Bean
-    public RestTemplate restTemplate(RestTemplateBuilder builder) {
+    public RestClient restTemplate(RestClient.Builder builder) {
         return builder.build();
     }
 
