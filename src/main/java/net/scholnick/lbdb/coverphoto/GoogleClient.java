@@ -19,6 +19,7 @@ import java.util.List;
 public class GoogleClient implements CoverProvider {
     private static final Logger log = LoggerFactory.getLogger(GoogleClient.class);
 
+    // cujo is 9781668075777
     private static final String BOOK_SEARCH = "https://www.googleapis.com/books/v1/volumes?q=\"%s\"&printType=books&key=%s";
     private static final String ISBN_SEARCH = "https://www.googleapis.com/books/v1/volumes?key=%s&q=isbn:%s&maxResults=1";
 

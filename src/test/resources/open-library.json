@@ -1,0 +1,619 @@
+{
+  "ISBN:9781501192241": {
+    "url": "http://openlibrary.org/books/OL27349994M/Cujo",
+    "key": "/books/OL27349994M",
+    "title": "Cujo",
+    "subtitle": "A Novel",
+    "authors": [
+      {
+        "url": "http://openlibrary.org/authors/OL19981A/Stephen_King",
+        "name": "Stephen King"
+      }
+    ],
+    "number_of_pages": 392,
+    "pagination": "392p.",
+    "identifiers": {
+      "amazon": [
+        "1501192248"
+      ],
+      "goodreads": [
+        "59660536"
+      ],
+      "isbn_10": [
+        "1501192248"
+      ],
+      "isbn_13": [
+        "9781501192241"
+      ],
+      "oclc": [
+        "1262324742"
+      ],
+      "openlibrary": [
+        "OL27349994M"
+      ]
+    },
+    "classifications": {
+      "lc_classifications": [
+        "PS3561.I483C8 2018"
+      ]
+    },
+    "publishers": [
+      {
+        "name": "Gallery Books"
+      }
+    ],
+    "publish_places": [
+      {
+        "name": "New York"
+      }
+    ],
+    "publish_date": "2018-02",
+    "subjects": [
+      {
+        "name": "psychological horror",
+        "url": "https://openlibrary.org/subjects/psychological_horror"
+      },
+      {
+        "name": "Fiction",
+        "url": "https://openlibrary.org/subjects/fiction"
+      },
+      {
+        "name": "Rabies in fiction",
+        "url": "https://openlibrary.org/subjects/rabies_in_fiction"
+      },
+      {
+        "name": "Dogs in fiction",
+        "url": "https://openlibrary.org/subjects/dogs_in_fiction"
+      },
+      {
+        "name": "Dogs",
+        "url": "https://openlibrary.org/subjects/dogs"
+      },
+      {
+        "name": "Rabies",
+        "url": "https://openlibrary.org/subjects/rabies"
+      },
+      {
+        "name": "Horror",
+        "url": "https://openlibrary.org/subjects/horror"
+      },
+      {
+        "name": "American Horror tales",
+        "url": "https://openlibrary.org/subjects/american_horror_tales"
+      },
+      {
+        "name": "American literature",
+        "url": "https://openlibrary.org/subjects/american_literature"
+      },
+      {
+        "name": "Fiction, horror",
+        "url": "https://openlibrary.org/subjects/fiction,_horror"
+      },
+      {
+        "name": "Maine, fiction",
+        "url": "https://openlibrary.org/subjects/maine,_fiction"
+      },
+      {
+        "name": "Large type books",
+        "url": "https://openlibrary.org/subjects/large_type_books"
+      },
+      {
+        "name": "Saint Bernard dog",
+        "url": "https://openlibrary.org/subjects/saint_bernard_dog"
+      },
+      {
+        "name": "Spanish language materials",
+        "url": "https://openlibrary.org/subjects/spanish_language_materials"
+      },
+      {
+        "name": "Perros",
+        "url": "https://openlibrary.org/subjects/perros"
+      },
+      {
+        "name": "Novela",
+        "url": "https://openlibrary.org/subjects/novela"
+      },
+      {
+        "name": "Rabia",
+        "url": "https://openlibrary.org/subjects/rabia"
+      },
+      {
+        "name": "Saint Bernard dogs",
+        "url": "https://openlibrary.org/subjects/saint_bernard_dogs"
+      },
+      {
+        "name": "Fiction, media tie-in",
+        "url": "https://openlibrary.org/subjects/fiction,_media_tie-in"
+      },
+      {
+        "name": "Horror - General",
+        "url": "https://openlibrary.org/subjects/horror_-_general"
+      },
+      {
+        "name": "Fiction - Horror",
+        "url": "https://openlibrary.org/subjects/fiction_-_horror"
+      },
+      {
+        "name": "Children: Young Adult (Gr. 7-9)",
+        "url": "https://openlibrary.org/subjects/children:_young_adult_(gr._7-9)"
+      },
+      {
+        "name": "History",
+        "url": "https://openlibrary.org/subjects/history"
+      },
+      {
+        "name": "Politics and government",
+        "url": "https://openlibrary.org/subjects/politics_and_government"
+      },
+      {
+        "name": "Horror fiction",
+        "url": "https://openlibrary.org/subjects/horror_fiction"
+      },
+      {
+        "name": "Suspense",
+        "url": "https://openlibrary.org/subjects/suspense"
+      }
+    ],
+    "subject_places": [
+      {
+        "name": "Castle Rock",
+        "url": "https://openlibrary.org/subjects/place:castle_rock"
+      },
+      {
+        "name": "Maine",
+        "url": "https://openlibrary.org/subjects/place:maine"
+      },
+      {
+        "name": "New York",
+        "url": "https://openlibrary.org/subjects/place:new_york"
+      },
+      {
+        "name": "Joe Cambers' garage",
+        "url": "https://openlibrary.org/subjects/place:joe_cambers'_garage"
+      }
+    ],
+    "subject_people": [
+      {
+        "name": "Bernie Carbo",
+        "url": "https://openlibrary.org/subjects/person:bernie_carbo"
+      },
+      {
+        "name": "Cujo",
+        "url": "https://openlibrary.org/subjects/person:cujo"
+      },
+      {
+        "name": "Dinah",
+        "url": "https://openlibrary.org/subjects/person:dinah"
+      },
+      {
+        "name": "Mr. Clean",
+        "url": "https://openlibrary.org/subjects/person:mr._clean"
+      },
+      {
+        "name": "Mrs. Beasley",
+        "url": "https://openlibrary.org/subjects/person:mrs._beasley"
+      },
+      {
+        "name": "Rusty",
+        "url": "https://openlibrary.org/subjects/person:rusty"
+      },
+      {
+        "name": "Sharp Cereal Professor",
+        "url": "https://openlibrary.org/subjects/person:sharp_cereal_professor"
+      },
+      {
+        "name": "Willie",
+        "url": "https://openlibrary.org/subjects/person:willie"
+      },
+      {
+        "name": "Abby",
+        "url": "https://openlibrary.org/subjects/person:abby"
+      },
+      {
+        "name": "Billy",
+        "url": "https://openlibrary.org/subjects/person:billy"
+      },
+      {
+        "name": "Brock",
+        "url": "https://openlibrary.org/subjects/person:brock"
+      },
+      {
+        "name": "Lisa",
+        "url": "https://openlibrary.org/subjects/person:lisa"
+      },
+      {
+        "name": "Marcy",
+        "url": "https://openlibrary.org/subjects/person:marcy"
+      },
+      {
+        "name": "Rocky",
+        "url": "https://openlibrary.org/subjects/person:rocky"
+      },
+      {
+        "name": "Samantha",
+        "url": "https://openlibrary.org/subjects/person:samantha"
+      },
+      {
+        "name": "George Bannerman",
+        "url": "https://openlibrary.org/subjects/person:george_bannerman"
+      },
+      {
+        "name": "Katrina Bannerman",
+        "url": "https://openlibrary.org/subjects/person:katrina_bannerman"
+      },
+      {
+        "name": "Victoria Bannerman",
+        "url": "https://openlibrary.org/subjects/person:victoria_bannerman"
+      },
+      {
+        "name": "Stringer Beaulieu",
+        "url": "https://openlibrary.org/subjects/person:stringer_beaulieu"
+      },
+      {
+        "name": "Lewis Belasco",
+        "url": "https://openlibrary.org/subjects/person:lewis_belasco"
+      },
+      {
+        "name": "Billy Bellamy",
+        "url": "https://openlibrary.org/subjects/person:billy_bellamy"
+      },
+      {
+        "name": "Dave Bergeron",
+        "url": "https://openlibrary.org/subjects/person:dave_bergeron"
+      },
+      {
+        "name": "Joan Brady",
+        "url": "https://openlibrary.org/subjects/person:joan_brady"
+      },
+      {
+        "name": "Althea Breakstone",
+        "url": "https://openlibrary.org/subjects/person:althea_breakstone"
+      },
+      {
+        "name": "Roger Breakstone",
+        "url": "https://openlibrary.org/subjects/person:roger_breakstone"
+      },
+      {
+        "name": "Timothy Breakstone",
+        "url": "https://openlibrary.org/subjects/person:timothy_breakstone"
+      },
+      {
+        "name": "Gretchen Brooks",
+        "url": "https://openlibrary.org/subjects/person:gretchen_brooks"
+      },
+      {
+        "name": "Holly Brooks",
+        "url": "https://openlibrary.org/subjects/person:holly_brooks"
+      },
+      {
+        "name": "Jim Brooks Jr.",
+        "url": "https://openlibrary.org/subjects/person:jim_brooks_jr."
+      },
+      {
+        "name": "Vin Callahan",
+        "url": "https://openlibrary.org/subjects/person:vin_callahan"
+      },
+      {
+        "name": "brett Camber",
+        "url": "https://openlibrary.org/subjects/person:brett_camber"
+      },
+      {
+        "name": "Charity Camber",
+        "url": "https://openlibrary.org/subjects/person:charity_camber"
+      },
+      {
+        "name": "Joe Camber",
+        "url": "https://openlibrary.org/subjects/person:joe_camber"
+      },
+      {
+        "name": "Evelyn Chalmers",
+        "url": "https://openlibrary.org/subjects/person:evelyn_chalmers"
+      },
+      {
+        "name": "Ray Crowell",
+        "url": "https://openlibrary.org/subjects/person:ray_crowell"
+      },
+      {
+        "name": "Reverend Dimmesdale",
+        "url": "https://openlibrary.org/subjects/person:reverend_dimmesdale"
+      },
+      {
+        "name": "Stanley Dobson",
+        "url": "https://openlibrary.org/subjects/person:stanley_dobson"
+      },
+      {
+        "name": "Frank Dodd",
+        "url": "https://openlibrary.org/subjects/person:frank_dodd"
+      },
+      {
+        "name": "Henrietta",
+        "url": "https://openlibrary.org/subjects/person:henrietta"
+      },
+      {
+        "name": "Mr. Donovan",
+        "url": "https://openlibrary.org/subjects/person:mr._donovan"
+      },
+      {
+        "name": "Ronnie DuBay",
+        "url": "https://openlibrary.org/subjects/person:ronnie_dubay"
+      },
+      {
+        "name": "Carol Dunbarger",
+        "url": "https://openlibrary.org/subjects/person:carol_dunbarger"
+      },
+      {
+        "name": "Roscoe Fisher",
+        "url": "https://openlibrary.org/subjects/person:roscoe_fisher"
+      },
+      {
+        "name": "Michael Fournier",
+        "url": "https://openlibrary.org/subjects/person:michael_fournier"
+      },
+      {
+        "name": "Alma Frechette",
+        "url": "https://openlibrary.org/subjects/person:alma_frechette"
+      },
+      {
+        "name": "Billy Freeman",
+        "url": "https://openlibrary.org/subjects/person:billy_freeman"
+      },
+      {
+        "name": "Debbie Gehringer",
+        "url": "https://openlibrary.org/subjects/person:debbie_gehringer"
+      },
+      {
+        "name": "Dr. Gresham",
+        "url": "https://openlibrary.org/subjects/person:dr._gresham"
+      },
+      {
+        "name": "Yancey Harrington",
+        "url": "https://openlibrary.org/subjects/person:yancey_harrington"
+      },
+      {
+        "name": "Arnold Heebert",
+        "url": "https://openlibrary.org/subjects/person:arnold_heebert"
+      },
+      {
+        "name": "Mary Kate Hendrasen",
+        "url": "https://openlibrary.org/subjects/person:mary_kate_hendrasen"
+      },
+      {
+        "name": "Mr. Hewitt",
+        "url": "https://openlibrary.org/subjects/person:mr._hewitt"
+      },
+      {
+        "name": "Randy Hofnager",
+        "url": "https://openlibrary.org/subjects/person:randy_hofnager"
+      },
+      {
+        "name": "Mr. Johnson",
+        "url": "https://openlibrary.org/subjects/person:mr._johnson"
+      },
+      {
+        "name": "Harry Jones",
+        "url": "https://openlibrary.org/subjects/person:harry_jones"
+      },
+      {
+        "name": "Steve Kemp",
+        "url": "https://openlibrary.org/subjects/person:steve_kemp"
+      },
+      {
+        "name": "Allison MacKenzie",
+        "url": "https://openlibrary.org/subjects/person:allison_mackenzie"
+      },
+      {
+        "name": "Joe Magruder",
+        "url": "https://openlibrary.org/subjects/person:joe_magruder"
+      },
+      {
+        "name": "Vin Marchant",
+        "url": "https://openlibrary.org/subjects/person:vin_marchant"
+      },
+      {
+        "name": "Rob Martin",
+        "url": "https://openlibrary.org/subjects/person:rob_martin"
+      },
+      {
+        "name": "Masen",
+        "url": "https://openlibrary.org/subjects/person:masen"
+      },
+      {
+        "name": "Andy Masen",
+        "url": "https://openlibrary.org/subjects/person:andy_masen"
+      },
+      {
+        "name": "Marty Masen",
+        "url": "https://openlibrary.org/subjects/person:marty_masen"
+      },
+      {
+        "name": "Robert Masen",
+        "url": "https://openlibrary.org/subjects/person:robert_masen"
+      },
+      {
+        "name": "Lou McNally",
+        "url": "https://openlibrary.org/subjects/person:lou_mcnally"
+      },
+      {
+        "name": "Cathy Meara",
+        "url": "https://openlibrary.org/subjects/person:cathy_meara"
+      },
+      {
+        "name": "George Meara",
+        "url": "https://openlibrary.org/subjects/person:george_meara"
+      },
+      {
+        "name": "Mr. Miller",
+        "url": "https://openlibrary.org/subjects/person:mr._miller"
+      },
+      {
+        "name": "Freddy Milliken",
+        "url": "https://openlibrary.org/subjects/person:freddy_milliken"
+      },
+      {
+        "name": "John Milliken",
+        "url": "https://openlibrary.org/subjects/person:john_milliken"
+      },
+      {
+        "name": "Kim Milliken",
+        "url": "https://openlibrary.org/subjects/person:kim_milliken"
+      },
+      {
+        "name": "Cerhyl Moody",
+        "url": "https://openlibrary.org/subjects/person:cerhyl_moody"
+      },
+      {
+        "name": "John Mousam",
+        "url": "https://openlibrary.org/subjects/person:john_mousam"
+      },
+      {
+        "name": "Tommy Neadeau",
+        "url": "https://openlibrary.org/subjects/person:tommy_neadeau"
+      },
+      {
+        "name": "Gary Pervier",
+        "url": "https://openlibrary.org/subjects/person:gary_pervier"
+      },
+      {
+        "name": "Sally Petrie",
+        "url": "https://openlibrary.org/subjects/person:sally_petrie"
+      },
+      {
+        "name": "Dr. Quentin",
+        "url": "https://openlibrary.org/subjects/person:dr._quentin"
+      },
+      {
+        "name": "Fred Redding",
+        "url": "https://openlibrary.org/subjects/person:fred_redding"
+      },
+      {
+        "name": "Etta Ringgold",
+        "url": "https://openlibrary.org/subjects/person:etta_ringgold"
+      },
+      {
+        "name": "Donna Rose",
+        "url": "https://openlibrary.org/subjects/person:donna_rose"
+      },
+      {
+        "name": "Dwight Sampson",
+        "url": "https://openlibrary.org/subjects/person:dwight_sampson"
+      },
+      {
+        "name": "Old Man Seltzer",
+        "url": "https://openlibrary.org/subjects/person:old_man_seltzer"
+      },
+      {
+        "name": "Carroll Sharp",
+        "url": "https://openlibrary.org/subjects/person:carroll_sharp"
+      },
+      {
+        "name": "Mr. Souper",
+        "url": "https://openlibrary.org/subjects/person:mr._souper"
+      },
+      {
+        "name": "Richie Simms",
+        "url": "https://openlibrary.org/subjects/person:richie_simms"
+      },
+      {
+        "name": "John smith",
+        "url": "https://openlibrary.org/subjects/person:john_smith"
+      },
+      {
+        "name": "Mr. Steigmeyer",
+        "url": "https://openlibrary.org/subjects/person:mr._steigmeyer"
+      },
+      {
+        "name": "Adam Swallow",
+        "url": "https://openlibrary.org/subjects/person:adam_swallow"
+      },
+      {
+        "name": "J. Walter Thompson",
+        "url": "https://openlibrary.org/subjects/person:j._walter_thompson"
+      },
+      {
+        "name": "Alva Thornton",
+        "url": "https://openlibrary.org/subjects/person:alva_thornton"
+      },
+      {
+        "name": "Bessie Thornton",
+        "url": "https://openlibrary.org/subjects/person:bessie_thornton"
+      },
+      {
+        "name": "Red Timmins",
+        "url": "https://openlibrary.org/subjects/person:red_timmins"
+      },
+      {
+        "name": "Pauline Toothaker",
+        "url": "https://openlibrary.org/subjects/person:pauline_toothaker"
+      },
+      {
+        "name": "Buddy Torgeson",
+        "url": "https://openlibrary.org/subjects/person:buddy_torgeson"
+      },
+      {
+        "name": "Hank Townsend",
+        "url": "https://openlibrary.org/subjects/person:hank_townsend"
+      },
+      {
+        "name": "Donna Trenton",
+        "url": "https://openlibrary.org/subjects/person:donna_trenton"
+      },
+      {
+        "name": "Theodore Trenton",
+        "url": "https://openlibrary.org/subjects/person:theodore_trenton"
+      },
+      {
+        "name": "Vic Trenton",
+        "url": "https://openlibrary.org/subjects/person:vic_trenton"
+      },
+      {
+        "name": "Joanie Welsh",
+        "url": "https://openlibrary.org/subjects/person:joanie_welsh"
+      },
+      {
+        "name": "Mr. Welsh",
+        "url": "https://openlibrary.org/subjects/person:mr._welsh"
+      },
+      {
+        "name": "William Wolfe",
+        "url": "https://openlibrary.org/subjects/person:william_wolfe"
+      }
+    ],
+    "excerpts": [
+      {
+        "text": "ONCE UPON A TIME, not so long ago, a monster came to the small town of Castle Rock, Maine.",
+        "comment": "first sentence"
+      }
+    ],
+    "notes": "Source title: Cujo: A Novel",
+    "links": [
+      {
+        "title": "StephenKing.com - Cujo",
+        "url": "https://www.stephenking.com/library/novel/cujo.html"
+      },
+      {
+        "title": "Cujo - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cujo"
+      },
+      {
+        "title": "Cujo (novel) | Stephen King Wiki | FANDOM powered by Wikia",
+        "url": "https://stephenking.fandom.com/wiki/Cujo_(novel)"
+      },
+      {
+        "title": "Rereading Stephen King: week 11 – Cujo",
+        "url": "https://www.theguardian.com/books/2012/nov/02/rereading-stephen-king-cujo"
+      }
+    ],
+    "ebooks": [
+      {
+        "preview_url": "https://archive.org/details/cujonovel0000king",
+        "availability": "restricted",
+        "formats": {}
+      }
+    ],
+    "cover": {
+      "small": "https://covers.openlibrary.org/b/id/14653629-S.jpg",
+      "medium": "https://covers.openlibrary.org/b/id/14653629-M.jpg",
+      "large": "https://covers.openlibrary.org/b/id/14653629-L.jpg"
+    }
+  }
+}

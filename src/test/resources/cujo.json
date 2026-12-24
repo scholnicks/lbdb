@@ -1,0 +1,80 @@
+{
+  "kind": "books#volumes",
+  "totalItems": 1,
+  "items": [
+    {
+      "kind": "books#volume",
+      "id": "vUcYEQAAQBAJ",
+      "etag": "QHnzHC+9sIE",
+      "selfLink": "https://www.googleapis.com/books/v1/volumes/vUcYEQAAQBAJ",
+      "volumeInfo": {
+        "title": "Cujo",
+        "subtitle": "A Novel",
+        "authors": [
+          "Stephen King"
+        ],
+        "publisher": "Simon and Schuster",
+        "publishedDate": "2024-09-03",
+        "description": "The classic tale of terror that “hits the jugular” (The New York Times) from #1 New York Times bestselling author and master storyteller Stephen King—now featuring a stunning vintage cover! Cujo used to be a big friendly dog, lovable and loyal to his trinity (THE MAN, THE WOMAN, and THE BOY) and everyone around him, and always did his best to not be a BAD DOG. But that all ends on the day this nearly two-hundred-pound Saint Bernard makes the mistake of chasing a rabbit into a hidden underground cave, setting off a tragic chain of events. Now Cujo is no longer himself as he is slowly overcome by a growing sickness, one that consumes his mind even as his once affable thoughts turn uncontrollably and inexorably to hatred and murder. Cujo is about to become the center of a horrifying vortex that will inescapably draw in everyone around him—a relentless reign of terror, fury, and madness from which no one in Castle Rock will truly be safe…",
+        "industryIdentifiers": [
+          {
+            "type": "ISBN_13",
+            "identifier": "9781668075777"
+          },
+          {
+            "type": "ISBN_10",
+            "identifier": "1668075776"
+          }
+        ],
+        "readingModes": {
+          "text": false,
+          "image": false
+        },
+        "pageCount": 416,
+        "printType": "BOOK",
+        "categories": [
+          "Fiction"
+        ],
+        "maturityRating": "NOT_MATURE",
+        "allowAnonLogging": false,
+        "contentVersion": "0.1.2.0.preview.0",
+        "panelizationSummary": {
+          "containsEpubBubbles": false,
+          "containsImageBubbles": false
+        },
+        "imageLinks": {
+          "smallThumbnail": "http://books.google.com/books/content?id=vUcYEQAAQBAJ&printsec=frontcover&img=1&zoom=5&edge=curl&source=gbs_api",
+          "thumbnail": "http://books.google.com/books/content?id=vUcYEQAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api"
+        },
+        "language": "en",
+        "previewLink": "http://books.google.com/books?id=vUcYEQAAQBAJ&printsec=frontcover&dq=isbn:9781668075777&hl=&cd=1&source=gbs_api",
+        "infoLink": "http://books.google.com/books?id=vUcYEQAAQBAJ&dq=isbn:9781668075777&hl=&source=gbs_api",
+        "canonicalVolumeLink": "https://books.google.com/books/about/Cujo.html?hl=&id=vUcYEQAAQBAJ"
+      },
+      "saleInfo": {
+        "country": "US",
+        "saleability": "NOT_FOR_SALE",
+        "isEbook": false
+      },
+      "accessInfo": {
+        "country": "US",
+        "viewability": "PARTIAL",
+        "embeddable": true,
+        "publicDomain": false,
+        "textToSpeechPermission": "ALLOWED_FOR_ACCESSIBILITY",
+        "epub": {
+          "isAvailable": false
+        },
+        "pdf": {
+          "isAvailable": false
+        },
+        "webReaderLink": "http://play.google.com/books/reader?id=vUcYEQAAQBAJ&hl=&source=gbs_api",
+        "accessViewStatus": "SAMPLE",
+        "quoteSharingAllowed": false
+      },
+      "searchInfo": {
+        "textSnippet": "The classic tale of terror that “hits the jugular” (The New York Times) from #1 New York Times bestselling author and master storyteller Stephen King—now featuring a stunning vintage cover!"
+      }
+    }
+  ]
+}
