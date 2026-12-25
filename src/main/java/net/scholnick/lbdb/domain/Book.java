@@ -28,6 +28,7 @@ public final class Book implements Comparable<Book> {
     private Integer numberOfPages;
     private List<Author> authors = new ArrayList<>();
     private List<Author> editors = new ArrayList<>();
+
     @ToString.Exclude private byte[] coverPhoto;
     @ToString.Exclude private String photoUrl;
 
@@ -43,6 +44,7 @@ public final class Book implements Comparable<Book> {
         return getAllAuthors().stream().map(Author::getName).sorted().collect(joining(", "));
     }
 
+    /** Get a set of all authors and editors for this book. */
     public Set<Author> getAllAuthors() {
         Set<Author> all = new HashSet<>(authors);
         all.addAll(editors);
