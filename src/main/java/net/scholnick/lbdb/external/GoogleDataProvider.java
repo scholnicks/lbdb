@@ -46,7 +46,7 @@ public class GoogleDataProvider implements ExternalDataProvider {
         return new Book()
             .setIsbn(isbn)
             .setTitle(v.getTitle())
-            .setAuthors(v.getAuthors() != null ? v.getAuthors().stream().map(name -> new Author().setName(name)).toList() : List.of())
+            .setAuthors(Author.from(v.getAuthors()))
             .setNumberOfPages(v.getPageCount())
             .setPublishedYear(v.getPublishedDate())
             .setPhotoUrl(v.getImageLinks() != null ? v.getImageLinks().getImageURL() : null);
