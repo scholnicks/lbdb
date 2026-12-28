@@ -4,6 +4,7 @@ import net.scholnick.lbdb.BooksDB;
 import net.scholnick.lbdb.coverphoto.CoverProvider.CoverInquiry;
 import net.scholnick.lbdb.coverphoto.DefaultCoverProvider;
 import net.scholnick.lbdb.domain.*;
+import net.scholnick.lbdb.external.DefaultExternalDataProvider;
 import net.scholnick.lbdb.gui.*;
 import net.scholnick.lbdb.service.*;
 import net.scholnick.lbdb.util.*;
@@ -50,6 +51,8 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
     private BookService       bookService;
     private AuthorService     authorService;
     private DefaultCoverProvider defaultCoverProvider;
+    private DefaultExternalDataProvider externalDataProvider;
+
 
     private static final int WIDTH = 128;
     private static final int HEIGHT = 198;
@@ -228,6 +231,23 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         b.getEditors().forEach(editorsTable::add);
     }
 
+    /** Search for a book by ISBN and load its data into the form */
+    public void searchByIsbn() {
+        String isbn = isbnField.getText();
+        if (NullSafe.isEmpty(isbn)) {
+            GUIUtilities.showMessageDialog(this, "Missing ISBN","Missing ISBN");
+            return;
+        }
+        Book book = externalDataProvider.retrieve(isbn);
+        if (book == null) {
+            GUIUtilities.showMessageDialog(this, "No book found for ISBN: " + isbn,"No book found");
+        }
+        else {
+            loadFields(book);
+            reload();
+        }
+    }
+
     @Autowired
     public void setBookService(BookService bookService) {
         this.bookService = bookService;
@@ -241,6 +261,11 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
     @Autowired
     public void setDefaultCoverProvider(DefaultCoverProvider defaultCoverProvider) {
         this.defaultCoverProvider = defaultCoverProvider;
+    }
+
+    @Autowired
+    public void setExternalDataProvider(DefaultExternalDataProvider externalDataProvider) {
+        this.externalDataProvider = externalDataProvider;
     }
 
     // GUI related methods
@@ -401,7 +426,7 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         searchIcon.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         searchIcon.addMouseListener(new MouseAdapter() {
             @Override public void mouseClicked(MouseEvent e) {
-               // TODO: implement ISBN search functionality
+               searchByIsbn();
             }
         });
         isbnSearchPanel.add(searchIcon);

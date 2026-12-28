@@ -19,7 +19,8 @@ import java.util.List;
 public class GoogleDataProvider implements ExternalDataProvider {
     private static final Logger log = LoggerFactory.getLogger(GoogleDataProvider.class);
 
-    // cujo is 9781668075777
+    // cujo is 978-1668075777
+    // horror anthology is 978-1968532581
     private static final String ISBN_SEARCH = "https://www.googleapis.com/books/v1/volumes?key=%s&q=isbn:%s&maxResults=1";
 
     private final RestClient restClient;
@@ -38,7 +39,7 @@ public class GoogleDataProvider implements ExternalDataProvider {
         String url = ISBN_SEARCH.formatted(apiKey, isbn);
 //            log.info("Downloading book information from {}", url);
         BookResults results = restClient.get().uri(url).retrieve().body(BookResults.class);
-        if (results == null || results.items().isEmpty()) return null;
+        if (results == null || results.items() == null || results.items().isEmpty()) return null;
 
         VolumeInfo v = results.items().getFirst().volumeInfo();
         if (v == null) return null;
