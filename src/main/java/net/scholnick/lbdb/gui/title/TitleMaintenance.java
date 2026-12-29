@@ -243,6 +243,10 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
             GUIUtilities.showMessageDialog(this, "No book found for ISBN: " + isbn,"No book found");
         }
         else {
+            if (book.getAuthors() != null) {
+                book.setAuthors( book.getAuthors().stream().map(a -> authorService.find(a.getName())).filter(Objects::nonNull).toList());
+            }
+
             loadFields(book);
             reload();
         }

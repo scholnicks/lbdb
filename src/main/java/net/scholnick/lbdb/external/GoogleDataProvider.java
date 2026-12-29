@@ -49,7 +49,7 @@ public class GoogleDataProvider implements ExternalDataProvider {
             .setTitle(v.getTitle())
             .setAuthors(Author.from(v.getAuthors()))
             .setNumberOfPages(v.getPageCount())
-            .setPublishedYear(v.getPublishedDate())
+            .setPublishedYear(Book.parseYear(v.getPublishedDate()))
             .setPhotoUrl(v.getImageLinks() != null ? v.getImageLinks().getImageURL() : null);
     }
 

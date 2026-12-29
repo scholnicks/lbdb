@@ -30,6 +30,7 @@ public class AuthorService {
     }
 
     /** Load all authors into the cache. */
+    @Transactional(readOnly=true)
     public void loadCache() {
         authorsCache.addAll(repository.all());
     }
@@ -50,7 +51,7 @@ public class AuthorService {
         return authorsCache.stream()
             .filter(a -> a.getName().equalsIgnoreCase(name.toLowerCase()))
             .findFirst()
-                .orElse(null);
+            .orElse(new Author().setName(name));
     }
 
     /** Get an author by ID. */

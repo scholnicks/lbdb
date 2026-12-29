@@ -1,6 +1,7 @@
 package net.scholnick.lbdb.coverphoto;
 
-import lombok.extern.log4j.Log4j2;
+import net.scholnick.lbdb.util.NullSafe;
+import org.slf4j.*;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -14,13 +15,19 @@ import java.util.Locale;
  * PhotoDownloader is a utility class that provides functionality to download images from a given URL.
  */
 @Component
-@Log4j2
-public class PhotoDownloader {
+public class PhotoDownloader implements CoverProvider {
     private final HttpClient httpClient = HttpClient.newBuilder()
         .connectTimeout(Duration.ofSeconds(15))
         .followRedirects(HttpClient.Redirect.NORMAL)
         .build()
     ;
+
+    private static final Logger log = LoggerFactory.getLogger(PhotoDownloader.class);
+
+    @Override
+    public byte[] downloadCover(CoverInquiry inquiry) {
+        return NullSafe.isEmpty(inquiry.url()) ? null : downloadImage(inquiry.url());
+    }
 
     /** Downloads the image from the given URL. */
     public byte[] downloadImage(String imageUrl) {

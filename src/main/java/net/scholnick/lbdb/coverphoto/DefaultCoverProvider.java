@@ -1,7 +1,7 @@
 package net.scholnick.lbdb.coverphoto;
 
-import lombok.extern.log4j.Log4j2;
 import net.scholnick.lbdb.util.NullSafe;
+import org.slf4j.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
@@ -13,24 +13,20 @@ import java.util.List;
  */
 @Service("defaultCoverProvider")
 @Primary
-@Log4j2
 public class DefaultCoverProvider implements CoverProvider {
-    private final GoogleClient       googleClient;
-    private final OpenLibraryClient  openLibraryClient;
-    private final HardcoverClient    hardcoverClient;
+    private GoogleClient       googleClient;
+    private OpenLibraryClient  openLibraryClient;
+    private HardcoverClient    hardcoverClient;
+    private PhotoDownloader    photoDownloader;
 
-    @Autowired
-    public DefaultCoverProvider(GoogleClient googleClient, OpenLibraryClient openLibraryClient, HardcoverClient hardcoverClient) {
-        this.googleClient       = googleClient;
-        this.openLibraryClient  = openLibraryClient;
-        this.hardcoverClient    = hardcoverClient;
-    }
+    private static final Logger log = LoggerFactory.getLogger(DefaultCoverProvider.class);
 
     @Override
     public byte[] downloadCover(CoverInquiry inquiry) {
         try {
             log.trace("Searching for cover image for inquiry: {}", inquiry);
-            for (CoverProvider provider : List.of(googleClient, openLibraryClient, hardcoverClient)) {
+
+            for (CoverProvider provider : List.of(photoDownloader, googleClient, openLibraryClient, hardcoverClient)) {
                 log.trace("Trying to download cover image for inquiry: {}", provider);
                 byte[] data = provider.downloadCover(inquiry);
                 if (!NullSafe.isEmpty(data)) {
@@ -45,5 +41,25 @@ public class DefaultCoverProvider implements CoverProvider {
             log.error("Error downloading cover image for inquiry: {}", inquiry, e);
             return null;
         }
+    }
+
+    @Autowired
+    public void setGoogleClient(GoogleClient googleClient) {
+        this.googleClient = googleClient;
+    }
+
+    @Autowired
+    public void setOpenLibraryClient(OpenLibraryClient openLibraryClient) {
+        this.openLibraryClient = openLibraryClient;
+    }
+
+    @Autowired
+    public void setHardcoverClient(HardcoverClient hardcoverClient) {
+        this.hardcoverClient = hardcoverClient;
+    }
+
+    @Autowired
+    public void setPhotoDownloader(PhotoDownloader photoDownloader) {
+        this.photoDownloader = photoDownloader;
     }
 }
