@@ -244,7 +244,7 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
         }
         else {
             if (book.getAuthors() != null) {
-                book.setAuthors( book.getAuthors().stream().map(a -> authorService.find(a.getName())).filter(Objects::nonNull).toList());
+                book.setAuthors( book.getAuthors().stream().map(a -> authorService.find(a.getName())).filter(Objects::nonNull).toList() );
             }
 
             loadFields(book);
