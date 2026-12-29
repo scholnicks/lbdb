@@ -14,7 +14,8 @@ import java.util.List;
 @Service("defaultCoverProvider")
 @Primary
 public class DefaultCoverProvider implements CoverProvider {
-    private GoogleClient       googleClient;
+    private GoogleTitleClient  googleTitleClient;
+    private GoogleISBNClient   googleISBNClient;
     private OpenLibraryClient  openLibraryClient;
     private HardcoverClient    hardcoverClient;
     private PhotoDownloader    photoDownloader;
@@ -26,7 +27,7 @@ public class DefaultCoverProvider implements CoverProvider {
         try {
             log.trace("Searching for cover image for inquiry: {}", inquiry);
 
-            for (CoverProvider provider : List.of(photoDownloader, googleClient, openLibraryClient, hardcoverClient)) {
+            for (CoverProvider provider : List.of(photoDownloader, googleISBNClient, googleTitleClient, openLibraryClient, hardcoverClient)) {
                 log.trace("Trying to download cover image for inquiry: {}", provider);
                 byte[] data = provider.downloadCover(inquiry);
                 if (!NullSafe.isEmpty(data)) {
@@ -44,8 +45,13 @@ public class DefaultCoverProvider implements CoverProvider {
     }
 
     @Autowired
-    public void setGoogleClient(GoogleClient googleClient) {
-        this.googleClient = googleClient;
+    public void setGoogleISBNClient(GoogleISBNClient googleISBNClient) {
+        this.googleISBNClient = googleISBNClient;
+    }
+
+    @Autowired
+    public void setGoogleClient(GoogleTitleClient googleTitleClient) {
+        this.googleTitleClient = googleTitleClient;
     }
 
     @Autowired

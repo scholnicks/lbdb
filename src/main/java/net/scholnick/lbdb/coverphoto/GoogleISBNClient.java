@@ -13,14 +13,13 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 /**
- * GoogleClient - Service to get cover photos from Google Books API
+ * GoogleISBNClient - Service to get cover photos from Google Books API
  */
 @Service
-public class GoogleClient implements CoverProvider {
-    private static final Logger log = LoggerFactory.getLogger(GoogleClient.class);
+public class GoogleISBNClient implements CoverProvider {
+    private static final Logger log = LoggerFactory.getLogger(GoogleISBNClient.class);
 
     // cujo is 9781668075777
-    private static final String BOOK_SEARCH = "https://www.googleapis.com/books/v1/volumes?q=\"%s\"&printType=books&key=%s";
     private static final String ISBN_SEARCH = "https://www.googleapis.com/books/v1/volumes?key=%s&q=isbn:%s&maxResults=1";
 
     private final RestClient restClient;
@@ -28,7 +27,7 @@ public class GoogleClient implements CoverProvider {
     private final String apiKey;
 
     @Autowired
-    public GoogleClient(RestClient restClient, PhotoDownloader downloader) {
+    public GoogleISBNClient(RestClient restClient, PhotoDownloader downloader) {
         this.restClient = restClient;
         this.downloader   = downloader;
         this.apiKey       = NullSafe.getPassword("google-books-api-token");
@@ -41,7 +40,7 @@ public class GoogleClient implements CoverProvider {
         }
 
         try {
-            String url = buildURL(inquiry);
+            String url = ISBN_SEARCH.formatted(apiKey,inquiry.isbn());
 //            log.info("Downloading book information from {}", url);
             BookResults results = restClient.get().uri(url).retrieve().body(BookResults.class);
             if (results != null) {
@@ -55,17 +54,6 @@ public class GoogleClient implements CoverProvider {
             log.error("Unable to retrieve photo {}",e.getMessage());
         }
         return null;
-    }
-
-    /** Build the URL to search for the book */
-    private String buildURL(CoverInquiry inquiry) {
-        if (inquiry.isbn() == null) {
-            // https://www.googleapis.com/books/v1/volumes?q=isbn:9780670451937&maxResults=1
-            return BOOK_SEARCH.formatted(URLEncoder.encode(inquiry.title(),StandardCharsets.UTF_8),apiKey);
-        }
-        else {
-            return ISBN_SEARCH.formatted(apiKey,inquiry.isbn());
-        }
     }
 
     /** Find an image in the results that matches the book */
