@@ -247,6 +247,9 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
                 book.setAuthors( book.getAuthors().stream().map(a -> authorService.find(a.getName())).filter(Objects::nonNull).toList() );
             }
 
+            book.setMedia(Media.BOOK);
+            book.setType(BookType.FICTION);
+
             loadFields(book);
             reload();
         }
@@ -327,6 +330,9 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
                 if (data.isEmpty()) {
                     addAuthor(new Author().setName(authorsSelect.getText()),authorsTable,authorsSelect);
                 }
+                else if (data.size() == 1) {
+                    addAuthor(data.getFirst(),authorsTable,authorsSelect);
+                }
                 else {
                     popUpMenu(data,authorsTable,authorsSelect);
                 }
@@ -374,6 +380,9 @@ public final class TitleMaintenance extends AbstractUpdateMaintenance {
                 var data = searchForAuthors(editorsSelect);
                 if (data.isEmpty()) {
                     addAuthor(new Author().setName(editorsSelect.getText()),editorsTable,editorsSelect);
+                }
+                else if (data.size() == 1) {
+                    addAuthor(data.getFirst(),editorsTable,editorsSelect);
                 }
                 else {
                     popUpMenu(data,editorsTable,editorsSelect);
