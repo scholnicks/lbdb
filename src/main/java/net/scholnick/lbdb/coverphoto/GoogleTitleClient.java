@@ -13,10 +13,9 @@ import java.nio.charset.StandardCharsets;
  * GoogleTitleClient - Service to get cover photos from Google Books API
  */
 @Service
-public class GoogleTitleClient implements CoverProvider {
+public class GoogleTitleClient extends AbstractGoogleCoverClient {
     private static final Logger log = LoggerFactory.getLogger(GoogleTitleClient.class);
 
-    // cujo is 9781668075777
     private static final String BOOK_SEARCH = "https://www.googleapis.com/books/v1/volumes?q=\"%s\"&printType=books&key=%s";
 
     private final RestClient restClient;
@@ -39,7 +38,7 @@ public class GoogleTitleClient implements CoverProvider {
         try {
             String url = BOOK_SEARCH.formatted(URLEncoder.encode(inquiry.title(),StandardCharsets.UTF_8),apiKey);
 //            log.info("Downloading book information from {}", url);
-            GoogleISBNClient.BookResults results = restClient.get().uri(url).retrieve().body(GoogleISBNClient.BookResults.class);
+            BookResults results = restClient.get().uri(url).retrieve().body(BookResults.class);
             if (results != null) {
                 String imageUrl = findImage(results,inquiry);
                 if (imageUrl != null) {
@@ -49,19 +48,6 @@ public class GoogleTitleClient implements CoverProvider {
         }
         catch (RestClientException e) {
             log.error("Unable to retrieve photo {}",e.getMessage());
-        }
-        return null;
-    }
-
-    /** Find an image in the results that matches the book */
-    private String findImage(GoogleISBNClient.BookResults results, CoverInquiry inquiry) {
-        if (results.items() == null) return null;
-
-        for (GoogleISBNClient.BookResults.BookData data: results.items()) {
-            GoogleISBNClient.VolumeInfo info = data.volumeInfo();
-            if (info.getImageLinks() != null) {
-                return info.getImageLinks().getImageURL();
-            }
         }
         return null;
     }
