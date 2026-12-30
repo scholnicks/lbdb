@@ -3,7 +3,7 @@ package net.scholnick.lbdb.domain;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Data;
 import lombok.experimental.Accessors;
-import org.springframework.util.CollectionUtils;
+import net.scholnick.lbdb.util.NullSafe;
 
 import java.util.*;
 
@@ -20,7 +20,6 @@ public final class Author {
 
     /** Create a list of authors from a collection of names. */
     public static List<Author> from(Collection<String> names) {
-        if (CollectionUtils.isEmpty(names)) return List.of();
-        return names.stream().map(name -> new Author().setName(name)).toList();
+        return NullSafe.stream(names).map(name -> new Author().setName(name)).toList();
     }
 }

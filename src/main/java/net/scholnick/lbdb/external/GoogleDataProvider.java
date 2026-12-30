@@ -39,7 +39,7 @@ public class GoogleDataProvider implements ExternalDataProvider {
         String url = ISBN_SEARCH.formatted(apiKey, isbn);
 //            log.info("Downloading book information from {}", url);
         BookResults results = restClient.get().uri(url).retrieve().body(BookResults.class);
-        if (results == null || results.items() == null || results.items().isEmpty()) return null;
+        if (results == null || NullSafe.isEmpty(results.items())) return null;
 
         VolumeInfo v = results.items().getFirst().volumeInfo();
         if (v == null) return null;

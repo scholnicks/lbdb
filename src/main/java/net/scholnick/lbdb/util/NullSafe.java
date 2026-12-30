@@ -32,6 +32,7 @@ public final class NullSafe {
         return array == null || array.length == 0;
     }
 
+    /** Returns a stream from a collection, or an empty stream if the collection is null or empty. */
     public static <T> Stream<T> stream(Collection<T> c) {
         return isEmpty(c) ? Stream.empty() : c.stream();
     }
