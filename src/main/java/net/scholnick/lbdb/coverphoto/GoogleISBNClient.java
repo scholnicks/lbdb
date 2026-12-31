@@ -1,5 +1,6 @@
 package net.scholnick.lbdb.coverphoto;
 
+import net.scholnick.lbdb.external.GoogleDataProvider.BookResults;
 import net.scholnick.lbdb.util.NullSafe;
 import org.slf4j.*;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,9 +1,6 @@
 package net.scholnick.lbdb.coverphoto;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import lombok.Data;
-
-import java.util.List;
+import net.scholnick.lbdb.external.GoogleDataProvider.*;
 
 /**
  * AbstractGoogleCoverClient - Abstract class for Google Books API clients that provides common functionality for finding cover images.
@@ -21,22 +18,5 @@ public abstract class AbstractGoogleCoverClient implements CoverProvider {
         }
         return null;
     }
-
-    /** VolumeInfo - VolumeInfo from Google Books API */
-    @Data
-    @JsonIgnoreProperties(ignoreUnknown=true)
-    public static final class VolumeInfo {
-        private ImageLinks imageLinks;
-
-        /** Returns the ISBN-13 identifier for this volume, or null if not found. */
-        public record ImageLinks(String smallThumbnail, String thumbnail) {
-            public String getImageURL() {
-                return thumbnail != null ? thumbnail.replace("&edge=curl","") : smallThumbnail.replace("&edge=curl","");
-            }
-        }
-    }
-
-    public record BookResults(List<BookData> items) {}
-    public record BookData(VolumeInfo volumeInfo) {}
 }
 

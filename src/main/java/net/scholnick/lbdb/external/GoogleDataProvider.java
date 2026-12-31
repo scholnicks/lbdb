@@ -73,8 +73,8 @@ public class GoogleDataProvider implements ExternalDataProvider {
     }
 
     /** BookResults record to hold results from Google Books API */
-    public record BookResults(List<BookData> items) {
-        public record BookData(VolumeInfo volumeInfo) {}
-    }
+    public record BookResults(List<BookData> items) {}
+
+    public record BookData(VolumeInfo volumeInfo) {}
 }
 
